@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Karibe Inmobiliaria – Venta y arriendo de apartamentos y casas en Barranquilla, Colombia. Más de 12 años acompañando familias e inversionistas.">
+<meta name="keywords" content="inmobiliaria barranquilla, apartamentos en venta barranquilla, casas en arriendo barranquilla, finca raiz barranquilla">
+<meta property="og:title" content="Karibe Inmobiliaria – Tu hogar ideal en Barranquilla">
+<meta property="og:description" content="Venta y arriendo de apartamentos y casas en los mejores sectores de Barranquilla.">
+<meta property="og:type" content="website">
+<title>Karibe Inmobiliaria – Barranquilla, Colombia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===========================
+   RESET & BASE
+=========================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #C9A84C;
+  --gold-light: #F0DFA3;
+  --gold-pale: #F7F0DC;
+  --dark: #1A1A1A;
+  --dark2: #2C2C2A;
+  --gray: #6B6B6B;
+  --light: #F7F5F0;
+  --white: #FFFFFF;
+  --accent: #D85A30;
+  --radius: 2px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--dark); background: var(--white); overflow-x: hidden; line-height: 1.6; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; }
+
+/* ===========================
+   NAVBAR
+=========================== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 5rem;
+  background: rgba(255,255,255,0.97);
+  border-bottom: 1px solid rgba(201,168,76,0.25);
+  backdrop-filter: blur(10px);
+  transition: padding 0.3s, box-shadow 0.3s;
+}
+nav.scrolled { padding: 0.85rem 5rem; box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+.logo { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600; letter-spacing: 0.1em; color: var(--dark); }
+.logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.08em; color: var(--gray); text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--dark); color: var(--white);
+  padding: 0.65rem 1.6rem; font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+  border: none; cursor: pointer; transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--dark); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { width: 24px; height: 1.5px; background: var(--dark); display: block; transition: all 0.3s; }
+
+/* ===========================
+   HERO
+=========================== */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(140deg, #111111 0%, #1A1A1A 50%, #252520 100%);
+  display: flex; align-items: center;
+  padding: 6rem 5rem 5rem;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; top: 0; right: 0;
+  width: 52%; height: 100%;
+  background: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1400&q=80') center/cover no-repeat;
+  opacity: 0.14;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, #1A1A1A 0%, transparent 40%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 580px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.8rem;
+}
+.hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--gold); display: block; }
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 6.5vw, 5.8rem);
+  font-weight: 300; line-height: 1.02;
+  color: var(--white); margin-bottom: 1.8rem;
+}
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero-desc { font-size: 0.98rem; line-height: 1.85; color: rgba(255,255,255,0.55); max-width: 400px; margin-bottom: 3rem; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+.btn-primary {
+  background: var(--gold); color: var(--dark);
+  padding: 1rem 2.4rem; font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  border: none; cursor: pointer; transition: all 0.25s;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  padding: 1rem 2.4rem; font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.28); cursor: pointer; transition: all 0.25s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+.hero-stats { display: flex; gap: 3.5rem; }
+.stat-item { }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 300; color: var(--gold);
+  display: block; line-height: 1;
+}
+.stat-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 0.3rem; display: block; }
+
+/* ===========================
+   SEARCH BAR
+=========================== */
+.search-wrap { background: var(--white); padding: 2.5rem 5rem; border-bottom: 1px solid rgba(0,0,0,0.07); }
+.search-bar { display: flex; max-width: 960px; margin: 0 auto; border: 1.5px solid var(--dark); }
+.search-bar select,
+.search-bar input {
+  flex: 1; padding: 1rem 1.4rem;
+  border: none; border-right: 1px solid rgba(0,0,0,0.1);
+  outline: none; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  color: var(--dark); background: var(--white); min-width: 0;
+}
+.search-bar select:last-of-type { border-right: none; }
+.search-bar button {
+  background: var(--dark); color: var(--white);
+  padding: 1rem 2.6rem; border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  transition: background 0.2s; white-space: nowrap; flex-shrink: 0;
+}
+.search-bar button:hover { background: var(--gold); color: var(--dark); }
+
+/* ===========================
+   SECTIONS COMMON
+=========================== */
+.section { padding: 7rem 5rem; }
+.section-tag { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem; }
+.section-tag::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 300; line-height: 1.1; color: var(--dark); margin-bottom: 1rem; }
+.section-sub { font-size: 0.95rem; color: var(--gray); line-height: 1.85; max-width: 440px; margin-bottom: 4rem; }
+
+/* ===========================
+   PROPERTIES
+=========================== */
+.properties-section { background: var(--light); padding: 7rem 5rem; }
+.props-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+.filter-tabs { display: flex; }
+.filter-tab {
+  padding: 0.55rem 1.6rem; font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+  border: 1px solid rgba(0,0,0,0.18); background: transparent;
+  cursor: pointer; transition: all 0.2s; margin-right: -1px;
+}
+.filter-tab.active { background: var(--dark); color: var(--white); border-color: var(--dark); }
+.filter-tab:hover:not(.active) { border-color: var(--gold); color: var(--gold); z-index: 1; }
+.props-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.prop-card { background: var(--white); overflow: hidden; transition: transform 0.3s; }
+.prop-card:hover { transform: translateY(-4px); }
+.prop-img-wrap { height: 230px; overflow: hidden; position: relative; background: #ddd; }
+.prop-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.prop-card:hover .prop-img-wrap img { transform: scale(1.05); }
+.prop-badge {
+  position: absolute; top: 1rem; left: 1rem;
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.35rem 0.9rem; background: var(--dark); color: var(--white);
+}
+.prop-badge.rent { background: var(--gold); color: var(--dark); }
+.prop-body { padding: 1.6rem; }
+.prop-price { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 600; color: var(--dark); margin-bottom: 0.2rem; }
+.prop-price span { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 400; color: var(--gray); }
+.prop-name { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.25rem; }
+.prop-loc { font-size: 0.82rem; color: var(--gray); margin-bottom: 1.1rem; }
+.prop-features { display: flex; gap: 1.5rem; font-size: 0.8rem; color: var(--gray); border-top: 1px solid rgba(0,0,0,0.07); padding-top: 1rem; }
+.prop-btn { display: block; text-align: center; margin-top: 4rem; }
+
+/* ===========================
+   WHY US
+=========================== */
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+.why-card { padding: 2.5rem 2rem; border: 1px solid rgba(0,0,0,0.09); transition: border-color 0.25s, transform 0.25s; }
+.why-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.why-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+.why-icon svg { width: 30px; height: 30px; stroke: var(--gold); fill: none; stroke-width: 1.4; }
+.why-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.7rem; }
+.why-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.75; }
+
+/* ===========================
+   TESTIMONIALS
+=========================== */
+.testimonials-section { padding: 7rem 5rem; background: var(--dark); }
+.testimonials-section .section-title { color: var(--white); }
+.testimonials-section .section-sub { color: rgba(255,255,255,0.4); }
+.testimonials-section .section-tag { color: var(--gold); }
+.testimonials-section .section-tag::before { background: var(--gold); }
+.test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.test-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 2.2rem; transition: border-color 0.25s; }
+.test-card:hover { border-color: rgba(201,168,76,0.4); }
+.test-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 0.15em; margin-bottom: 1.3rem; }
+.test-quote { font-size: 0.92rem; line-height: 1.8; color: rgba(255,255,255,0.65); margin-bottom: 1.6rem; font-style: italic; }
+.test-author { display: flex; align-items: center; gap: 0.85rem; }
+.test-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 500; color: var(--dark); flex-shrink: 0; }
+.test-name { font-size: 0.85rem; font-weight: 500; color: var(--white); }
+.test-role { font-size: 0.75rem; color: rgba(255,255,255,0.38); margin-top: 0.1rem; }
+
+/* ===========================
+   CONTACT
+=========================== */
+.contact-section { padding: 7rem 5rem; background: var(--light); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.contact-info-list { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2rem; }
+.contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-icon { width: 42px; height: 42px; border: 1px solid rgba(0,0,0,0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.contact-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+.contact-item h4 { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.2rem; }
+.contact-item p { font-size: 0.9rem; color: var(--dark); }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%; padding: 0.95rem 1.1rem;
+  border: 1px solid rgba(0,0,0,0.14); background: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--dark);
+  outline: none; transition: border-color 0.2s; border-radius: var(--radius);
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus { border-color: var(--gold); }
+.contact-form textarea { resize: vertical; min-height: 130px; }
+.form-submit {
+  align-self: flex-start; background: var(--dark); color: var(--white);
+  padding: 1rem 2.5rem; font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+  border: none; cursor: pointer; transition: background 0.2s;
+}
+.form-submit:hover { background: var(--gold); color: var(--dark); }
+.form-success { display: none; background: #d4edda; color: #155724; padding: 1rem 1.5rem; font-size: 0.9rem; border-left: 3px solid #28a745; }
+.telegram-btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: #229ED9; color: var(--white);
+  padding: 0.9rem 1.8rem; font-size: 0.85rem; font-weight: 500;
+  border: none; cursor: pointer; transition: opacity 0.2s; margin-top: 0.5rem;
+}
+.telegram-btn:hover { opacity: 0.85; }
+.telegram-btn svg { width: 18px; height: 18px; fill: white; flex-shrink: 0; }
+.map-box {
+  background: #E8E4DC; border: 1px solid rgba(0,0,0,0.1);
+  height: 240px; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; color: var(--gray); font-size: 0.85rem; text-align: center;
+}
+.map-box svg { width: 36px; height: 36px; stroke: var(--gold); fill: none; stroke-width: 1.3; }
+.map-box small { font-size: 0.75rem; color: #aaa; }
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+  background: var(--dark2); padding: 3rem 5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--white); letter-spacing: 0.06em; }
+.footer-logo span { color: var(--gold); }
+.footer-links { display: flex; gap: 2.2rem; flex-wrap: wrap; }
+.footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.38); letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-copy { font-size: 0.76rem; color: rgba(255,255,255,0.22); }
+
+/* ===========================
+   FLOATING WHATSAPP / TELEGRAM
+=========================== */
+.float-btn {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #229ED9; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2); transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.float-btn:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(0,0,0,0.3); }
+.float-btn svg { width: 26px; height: 26px; fill: white; }
+
+/* ===========================
+   MOBILE NAV MENU
+=========================== */
+.mobile-menu {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--white); z-index: 999; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2.5rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-size: 1.4rem; font-family: 'Cormorant Garamond', serif; color: var(--dark); letter-spacing: 0.06em; }
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--dark); }
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.8rem; }
+  nav.scrolled { padding: 0.75rem 1.8rem; }
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+
+  .hero { padding: 6rem 1.8rem 4rem; }
+  .hero-bg { width: 100%; opacity: 0.08; }
+  .hero-stats { flex-wrap: wrap; gap: 2rem; }
+  .stat-num { font-size: 2.4rem; }
+
+  .search-wrap { padding: 2rem 1.8rem; }
+  .search-bar { flex-direction: column; border: 1.5px solid var(--dark); }
+  .search-bar select,
+  .search-bar input { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.1); }
+  .search-bar button { padding: 1rem; }
+
+  .section, .properties-section, .testimonials-section, .contact-section { padding: 5rem 1.8rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { padding: 2.5rem 1.8rem; flex-direction: column; align-items: flex-start; }
+  .props-header { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 2.8rem; }
+  .hero-stats { gap: 1.5rem; }
+  .stat-num { font-size: 2rem; }
+  .hero-btns { flex-direction: column; }
+  .btn-primary, .btn-outline { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== FLOATING TELEGRAM BTN ==================== -->
+<a href="https://t.me/KaribeInmobiliaria" target="_blank" rel="noopener" class="float-btn" title="Escríbenos por Telegram">
+  <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.018 9.51c-.147.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.19 14.35l-2.95-.924c-.642-.2-.654-.642.134-.95l11.52-4.44c.537-.194 1.006.131.668.212z"/></svg>
+</a>
+
+<!-- ==================== MOBILE MENU ==================== -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()" aria-label="Cerrar menú">✕</button>
+  <a href="#propiedades" onclick="toggleMenu()">Propiedades</a>
+  <a href="#nosotros" onclick="toggleMenu()">Nosotros</a>
+  <a href="#testimonios" onclick="toggleMenu()">Testimonios</a>
+  <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+</div>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="mainNav">
+  <div class="logo">KARIBE<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#propiedades">Propiedades</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollTo('contacto')">Hablar con un asesor</button>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Barranquilla · Costa Caribe · Colombia</p>
+    <h1>Tu hogar ideal<br>en la <em>ciudad</em><br>del río</h1>
+    <p class="hero-desc">Venta y arriendo de apartamentos y casas en los mejores sectores de Barranquilla. Acompañamos cada paso de tu proceso con honestidad y dedicación.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo('propiedades')">Ver propiedades</button>
+      <button class="btn-outline" onclick="scrollTo('contacto')">Contactar asesor</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">12+</span>
+        <span class="stat-label">Años de experiencia</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">840+</span>
+        <span class="stat-label">Familias atendidas</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">Clientes satisfechos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SEARCH BAR ==================== -->
+<div class="search-wrap">
+  <div class="search-bar">
+    <select aria-label="Tipo de operación">
+      <option value="">Tipo de operación</option>
+      <option value="venta">Venta</option>
+      <option value="arriendo">Arriendo</option>
+    </select>
+    <select aria-label="Tipo de propiedad">
+      <option value="">Tipo de propiedad</option>
+      <option value="apartamento">Apartamento</option>
+      <option value="casa">Casa</option>
+    </select>
+    <select aria-label="Zona o barrio">
+      <option value="">Zona / Barrio</option>
+      <option>El Prado</option>
+      <option>Alto Prado</option>
+      <option>Manga</option>
+      <option>Riomar</option>
+      <option>Villa Country</option>
+      <option>Buenavista</option>
+      <option>Ciudad Jardín</option>
+      <option>El Recreo</option>
+      <option>Las Flores</option>
+    </select>
+    <input type="text" placeholder="Precio máximo (ej. 500.000.000)" aria-label="Precio máximo">
+    <button onclick="handleSearch()">Buscar</button>
+  </div>
+</div>
+
+<!-- ==================== PROPERTIES ==================== -->
+<section class="properties-section" id="propiedades">
+  <div class="props-header">
+    <div>
+      <p class="section-tag">Propiedades destacadas</p>
+      <h2 class="section-title" style="margin-bottom:0">Encuentra tu<br>próximo hogar</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProps(this,'todos')">Todos</button>
+      <button class="filter-tab" onclick="filterProps(this,'venta')">Venta</button>
+      <button class="filter-tab" onclick="filterProps(this,'arriendo')">Arriendo</button>
+    </div>
+  </div>
+
+  <div class="props-grid" id="propsGrid">
+
+    <article class="prop-card" data-type="venta">
+      <div class="prop-img-wrap">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80" alt="Apartamento en El Prado" loading="lazy">
+        <span class="prop-badge">Venta</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">$480.000.000 <span>COP</span></div>
+        <div class="prop-name">Apartamento en El Prado</div>
+        <div class="prop-loc">📍 El Prado, Barranquilla</div>
+        <div class="prop-features">
+          <span>🛏 3 hab</span>
+          <span>🚿 2 baños</span>
+          <span>📐 120 m²</span>
+          <span>🚗 2 parq.</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-card" data-type="arriendo">
+      <div class="prop-img-wrap">
+        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=700&q=80" alt="Casa en Riomar" loading="lazy">
+        <span class="prop-badge rent">Arriendo</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">$3.200.000 <span>COP/mes</span></div>
+        <div class="prop-name">Casa en Riomar</div>
+        <div class="prop-loc">📍 Riomar, Barranquilla</div>
+        <div class="prop-features">
+          <span>🛏 4 hab</span>
+          <span>🚿 3 baños</span>
+          <span>📐 210 m²</span>
+          <span>🚗 3 parq.</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-card" data-type="venta">
+      <div class="prop-img-wrap">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80" alt="Apartamento en Villa Country" loading="lazy">
+        <span class="prop-badge">Venta</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">$620.000.000 <span>COP</span></div>
+        <div class="prop-name">Apto en Villa Country</div>
+        <div class="prop-loc">📍 Villa Country, Barranquilla</div>
+        <div class="prop-features">
+          <span>🛏 3 hab</span>
+          <span>🚿 2 baños</span>
+          <span>📐 145 m²</span>
+          <span>🚗 2 parq.</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-card" data-type="arriendo">
+      <div class="prop-img-wrap">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=700&q=80" alt="Casa en Buenavista" loading="lazy">
+        <span class="prop-badge rent">Arriendo</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">$2.400.000 <span>COP/mes</span></div>
+        <div class="prop-name">Casa en Buenavista</div>
+        <div class="prop-loc">📍 Buenavista, Barranquilla</div>
+        <div class="prop-features">
+          <span>🛏 3 hab</span>
+          <span>🚿 2 baños</span>
+          <span>📐 160 m²</span>
+          <span>🚗 2 parq.</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-card" data-type="venta">
+      <div class="prop-img-wrap">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80" alt="Apartamento en Alto Prado" loading="lazy">
+        <span class="prop-badge">Venta</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">$890.000.000 <span>COP</span></div>
+        <div class="prop-name">Apto en Alto Prado</div>
+        <div class="prop-loc">📍 Alto Prado, Barranquilla</div>
+        <div class="prop-features">
+          <span>🛏 4 hab</span>
+          <span>🚿 3 baños</span>
+          <span>📐 195 m²</span>
+          <span>🚗 3 parq.</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-card" data-type="arriendo">
+      <div class="prop-img-wrap">
+        <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=700&q=80" alt="Apartamento en Ciudad Jardín" loading="lazy">
+        <span class="prop-badge rent">Arriendo</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">$1.600.000 <span>COP/mes</span></div>
+        <div class="prop-name">Apto en Ciudad Jardín</div>
+        <div class="prop-loc">📍 Ciudad Jardín, Barranquilla</div>
+        <div class="prop-features">
+          <span>🛏 2 hab</span>
+          <span>🚿 1 baño</span>
+          <span>📐 75 m²</span>
+          <span>🚗 1 parq.</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="prop-btn">
+    <button class="btn-primary" onclick="scrollTo('contacto')">Ver todas las propiedades →</button>
+  </div>
+</section>
+
+<!-- ==================== WHY US ==================== -->
+<section class="section" id="nosotros">
+  <p class="section-tag">¿Por qué elegirnos?</p>
+  <h2 class="section-title">Más de una década<br>acompañando familias</h2>
+  <p class="section-sub">En Karibe entendemos que encontrar hogar es una de las decisiones más importantes de tu vida. Por eso lo hacemos con calma, transparencia y conocimiento local.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3>Asesoría personalizada</h3>
+      <p>Un asesor dedicado te acompaña desde la búsqueda hasta la escritura, sin prisa y sin presión.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>840+ familias atendidas</h3>
+      <p>Amplia trayectoria en los mejores barrios de Barranquilla con resultados comprobables.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>Proceso 100% digital</h3>
+      <p>Visita virtual, firma electrónica y gestión documental sin filas ni trámites innecesarios.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Respaldo jurídico</h3>
+      <p>Revisión legal de escrituras, promesas y contratos de arriendo sin costo adicional.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Respuesta en 24 horas</h3>
+      <p>Nuestro equipo responde todas las consultas en menos de un día hábil, todos los canales.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h3>Equipo especializado</h3>
+      <p>18 asesores certificados, distribuidos por zonas, con conocimiento profundo del mercado local.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="testimonials-section" id="testimonios">
+  <p class="section-tag">Testimonios</p>
+  <h2 class="section-title">Lo que dicen<br>nuestros clientes</h2>
+  <p class="section-sub">Cada historia es única. Estas son algunas de las experiencias que más nos enorgullecen.</p>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Encontré el apartamento perfecto en menos de tres semanas. El equipo de Karibe fue increíblemente atento y transparente en todo el proceso."</p>
+      <div class="test-author">
+        <div class="test-avatar">LP</div>
+        <div>
+          <div class="test-name">Laura Pacheco</div>
+          <div class="test-role">Compradora · El Prado</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Como inversionista necesitaba datos reales del mercado barranquillero. Karibe me los dio y hoy tengo dos propiedades generando rentabilidad."</p>
+      <div class="test-author">
+        <div class="test-avatar">JM</div>
+        <div>
+          <div class="test-name">Javier Manotas</div>
+          <div class="test-role">Inversionista · Riomar</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Era mi primera compra y tenía muchos miedos. Karibe me explicó cada paso, me acompañó a todas las visitas y me ayudó a conseguir el crédito."</p>
+      <div class="test-author">
+        <div class="test-avatar">SM</div>
+        <div>
+          <div class="test-name">Sara Mejía</div>
+          <div class="test-role">Primera compradora · Buenavista</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="contact-section" id="contacto">
+  <div class="contact-grid">
+
+    <!-- Left: info -->
+    <div>
+      <p class="section-tag">Contáctanos</p>
+      <h2 class="section-title">Hablemos de<br>tu próximo hogar</h2>
+      <p class="section-sub">Un asesor te contactará en menos de 24 horas. También puedes escribirnos directamente por Telegram.</p>
+
+      <div class="contact-info-list">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>Oficina principal</h4>
+            <p>Cra. 52 #72–80, El Prado, Barranquilla</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 1.18 2 2 0 014 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <h4>Teléfono</h4>
+            <p>+57 (605) 345 6789</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <p>info@karibeinmobiliaria.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div>
+            <h4>Horario de atención</h4>
+            <p>Lun–Vie 8am–6pm · Sáb 9am–1pm</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://t.me/KaribeInmobiliaria" target="_blank" rel="noopener" class="telegram-btn">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.018 9.51c-.147.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.19 14.35l-2.95-.924c-.642-.2-.654-.642.134-.95l11.52-4.44c.537-.194 1.006.131.668.212z"/></svg>
+        Escribirnos por Telegram
+      </a>
+    </div>
+
+    <!-- Right: map + form -->
+    <div>
+      <div class="map-box">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Barranquilla, Atlántico</span>
+        <small>Reemplaza este bloque con Google Maps embed</small>
+      </div>
+
+      <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+        <div class="form-row">
+          <input type="text" name="nombre" placeholder="Nombre completo" required>
+          <input type="tel" name="telefono" placeholder="Teléfono / WhatsApp">
+        </div>
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <select name="busqueda">
+          <option value="">¿Qué estás buscando?</option>
+          <option>Comprar apartamento</option>
+          <option>Comprar casa</option>
+          <option>Arrendar apartamento</option>
+          <option>Arrendar casa</option>
+          <option>Invertir en propiedad</option>
+        </select>
+        <textarea name="mensaje" placeholder="Cuéntanos más: zona, presupuesto, habitaciones…"></textarea>
+        <button type="submit" class="form-submit">Enviar mensaje →</button>
+        <div class="form-success" id="formSuccess">✓ ¡Mensaje enviado! Te contactaremos en menos de 24 horas.</div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-logo">KARIBE<span>.</span></div>
+  <div class="footer-links">
+    <a href="#">Política de privacidad</a>
+    <a href="#">Términos y condiciones</a>
+    <a href="#">Trabaja con nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="footer-copy">© 2025 Karibe Inmobiliaria · Barranquilla, Colombia</div>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Smooth scroll helper
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Property filter
+  function filterProps(btn, type) {
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.prop-card').forEach(card => {
+      card.style.display = (type === 'todos' || card.dataset.type === type) ? '' : 'none';
+    });
+  }
+
+  // Search bar
+  function handleSearch() {
+    const tipo = document.querySelectorAll('.search-bar select')[0].value;
+    const propiedad = document.querySelectorAll('.search-bar select')[1].value;
+    const zona = document.querySelectorAll('.search-bar select')[2].value;
+    console.log('Búsqueda:', { tipo, propiedad, zona });
+    document.getElementById('propiedades')?.scrollIntoView({ behavior: 'smooth' });
+    // Conectar aquí con tu backend o sistema de filtrado
+  }
+
+  // Contact form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    const success = document.getElementById('formSuccess');
+    btn.textContent = 'Enviando…';
+    btn.disabled = true;
+
+    // Simula el envío — reemplaza con fetch() a tu backend
+    setTimeout(() => {
+      e.target.reset();
+      btn.style.display = 'none';
+      success.style.display = 'block';
+      setTimeout(() => {
+        success.style.display = 'none';
+        btn.style.display = '';
+        btn.textContent = 'Enviar mensaje →';
+        btn.disabled = false;
+      }, 6000);
+    }, 1200);
+  }
+
+  // Intersection Observer: fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.why-card, .prop-card, .test-card, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
